@@ -413,6 +413,13 @@ import { component as performanceCard } from './dashboard-widgets/performance-ca
 import { component as activityWidget } from './dashboard-widgets/activity-widget.js';
 import { component as revenueWidget } from './dashboard-widgets/revenue-widget.js';
 import { component as userGrowthWidget } from './dashboard-widgets/user-growth-widget.js';
+import { component as serverHealthWidget } from './dashboard-widgets/server-health-widget.js';
+import { component as cryptoPortfolioWidget } from './dashboard-widgets/crypto-portfolio-widget.js';
+import { component as taskKanbanWidget } from './dashboard-widgets/task-kanban-widget.js';
+import { component as teamWorkloadWidget } from './dashboard-widgets/team-workload-widget.js';
+import { component as cashflowWaveWidget } from './dashboard-widgets/cashflow-wave-widget.js';
+import { component as socialEngagementWidget } from './dashboard-widgets/social-engagement-widget.js';
+import { component as aiSandboxWidget } from './dashboard-widgets/ai-sandbox-widget.js';
 
 // Monetization
 import { component as subscriptionCard } from './monetization/subscription-card.js';
@@ -849,6 +856,13 @@ export const COMPONENTS_DATABASE = [
   activityWidget,
   revenueWidget,
   userGrowthWidget,
+  serverHealthWidget,
+  cryptoPortfolioWidget,
+  taskKanbanWidget,
+  teamWorkloadWidget,
+  cashflowWaveWidget,
+  socialEngagementWidget,
+  aiSandboxWidget,
   subscriptionCard,
   pricingTable,
   upgradeBanner,
