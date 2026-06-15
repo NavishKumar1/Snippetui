@@ -24,7 +24,7 @@ const TRANSLATIONS = {
 
     // Hero Section
     hero_title: 'Find your vibe<br/>We\'ll <span>code it right</span>',
-    hero_subtitle: 'Turn your components into the look you love, without any guesswork. Frosted glassmorphism, animated capsule elements, glowing gradient borders, and mesmerizing micro-animations.',
+    hero_subtitle: 'Turn your components into the look you love, without any guesswork. Copy-paste premium monetization cards, checkout buttons, text animations, interactive 3D globes, responsive dashboard layouts, design containers, navigation sidebars, capsule docks, background animations, and glitch 404 error layouts.',
     hero_btn_browse: 'Browse Components',
     hero_btn_extension: 'Get Extension',
 
@@ -41,7 +41,7 @@ const TRANSLATIONS = {
     pipeline_subtitle: 'Get production-ready components integrated into your project in three seconds flat.',
     step1_badge: 'Step 01',
     step1_title: 'Discover Perfect UI Vibes',
-    step1_desc: 'Search through dozens of hand-crafted CSS and Web Component animations. Filter by category—from liquid motion badges to futuristic glitch headers—and preview their responsive styles instantly at full resolution.',
+    step1_desc: 'Search through dozens of hand-crafted premium UI component animations, including checkout payment buttons, text effects, 3D globes, and responsive dashboard layouts. Filter by category—from liquid motion badges to futuristic glitch headers—and preview their styles instantly at full resolution.',
     step2_badge: 'Step 02',
     step2_title: '1-Click Clean Code Copy',
     step2_desc: 'Copy production-ready CSS variables and markup configurations in one single tap. SnippetUI compiles all declarations into modular styles, preventing bloated libraries or external dependencies from dragging down your performance scores.',
@@ -328,7 +328,7 @@ const TRANSLATIONS = {
 
     // Hero Section
     hero_title: 'Encuentra tu estilo<br/>Nosotros lo <span>codificamos</span>',
-    hero_subtitle: 'Transforma tus componentes en el estilo que amas, sin adivinanzas. Diseños de vidrio esmerilado, elementos de cápsula animados, bordes degradados brillantes y micro-animaciones fascinantes.',
+    hero_subtitle: 'Transforma tus componentes en el diseño premium que amas. Copia y pega tarjetas de monetización, botones de pago, animaciones de texto, globos 3D interactivos, diseños de tablero (dashboard layouts), contenedores, barras de navegación lateral, docks de cápsula, animaciones de fondo y páginas de error 404.',
     hero_btn_browse: 'Explorar Componentes',
     hero_btn_extension: 'Obtener Extensión',
 
@@ -632,7 +632,7 @@ const TRANSLATIONS = {
 
     // Hero Section
     hero_title: 'Trouvez votre style<br/>Nous le <span>codons bien</span>',
-    hero_subtitle: 'Transformez vos composants selon l\'esthétique que vous aimez, sans devinettes. Verre dépoli, éléments de capsules animés, bordures dégradées lumineuses et micro-animations captivantes.',
+    hero_subtitle: 'Transformez vos composants en designs premium. Copiez-collez des cartes de monétisation, des boutons, des animations de texte, des globes 3D interactifs, des layouts de dashboard, des conteneurs, des sidebars de navigation, des docks de capsule, des animations de fond et des erreurs 404.',
     hero_btn_browse: 'Parcourir les Composants',
     hero_btn_extension: 'Obtenir l\'Extension',
 
@@ -936,7 +936,7 @@ const TRANSLATIONS = {
 
     // Hero Section
     hero_title: 'Finde deinen Style<br/>Wir <span>coden es richtig</span>',
-    hero_subtitle: 'Verwandle deine Komponenten in das Design, das du liebst. Milchglas-Effekte, animierte Kapseln, leuchtende Farbverläufe und faszinierende Mikro-Animationen.',
+    hero_subtitle: 'Verwandle deine Komponenten in Premium-Designs. Kopiere Monetarisierungskarten, Buttons, Textanimationen, interaktive 3D-Globes, Dashboard-Layouts, Container, Navigations-Sidebars, Kapsel-Docks, Hintergrundanimationen und 404-Fehlerseiten.',
     hero_btn_browse: 'Komponenten ansehen',
     hero_btn_extension: 'Erweiterung holen',
 
@@ -1240,7 +1240,7 @@ const TRANSLATIONS = {
 
     // Hero Section
     hero_title: '感覚に合ったデザインを<br/>完璧な<span>コードで提供</span>',
-    hero_subtitle: '直感的なインターフェースで、思い通りのUIパーツを作成。グラスモーフィズム、アニメーションカプセル、グラデーションボーダー、美麗なマイクロアニメーション。',
+    hero_subtitle: 'プレミアムなコンポーネントをコピー＆ペースト。収益化（monetization）カード、ボタン、テキストアニメーション、3D地球儀、ダッシュボードレイアウト、コンテナ、サイドバーナビゲーション、カプセルドック、背景アニメーション、404エラーページなどを収録。',
     hero_btn_browse: 'コンポーネントを見る',
     hero_btn_extension: '拡張機能を入手',
 
@@ -1544,7 +1544,7 @@ const TRANSLATIONS = {
 
     // Hero Section
     hero_title: '锁定你的创意灵感<br/>我们为你 <span>精确定制</span>',
-    hero_subtitle: '轻松将你喜爱的组件融入网页设计，告别繁琐猜想。毛玻璃效果、动态胶囊元素、霓虹渐变边框和引人瞩目的微交互。',
+    hero_subtitle: '轻松复制粘贴优质的高级前端组件（components）。涵盖商业变现（monetization）卡片、按钮、文本动画、3D地球仪、仪表盘布局（dashboard layouts）、容器、侧边栏导航、胶囊Dock栏、背景动画以及404错误页面。',
     hero_btn_browse: '浏览组件库',
     hero_btn_extension: '获取 VS Code 插件',
 
