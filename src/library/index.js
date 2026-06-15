@@ -431,6 +431,7 @@ import { component as creditCardCheckout } from './monetization/credit-card-chec
 import { component as billingInvoicePortal } from './monetization/billing-invoice-portal.js';
 import { component as planComparisonToggle } from './monetization/plan-comparison-toggle.js';
 import { component as transactionLedgerWidget } from './monetization/transaction-ledger-widget.js';
+import { component as featureUnlockModal } from './monetization/feature-unlock-modal.js';
 
 // Dashboard Layouts
 import { component as appleDashboardSystem } from './dashboard-layouts/apple-dashboard-system.js';
@@ -877,6 +878,7 @@ export const COMPONENTS_DATABASE = [
   billingInvoicePortal,
   planComparisonToggle,
   transactionLedgerWidget,
+  featureUnlockModal,
   appleDashboardSystem,
   stripeSaasDashboard,
   gamingPlatformDashboard,
