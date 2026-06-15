@@ -426,6 +426,7 @@ import { component as subscriptionCard } from './monetization/subscription-card.
 import { component as pricingTable } from './monetization/pricing-table.js';
 import { component as upgradeBanner } from './monetization/upgrade-banner.js';
 import { component as featureComparisonTable } from './monetization/feature-comparison-table.js';
+import { component as tierCalculatorCard } from './monetization/tier-calculator-card.js';
 
 // Dashboard Layouts
 import { component as appleDashboardSystem } from './dashboard-layouts/apple-dashboard-system.js';
@@ -867,6 +868,7 @@ export const COMPONENTS_DATABASE = [
   pricingTable,
   upgradeBanner,
   featureComparisonTable,
+  tierCalculatorCard,
   appleDashboardSystem,
   stripeSaasDashboard,
   gamingPlatformDashboard,
