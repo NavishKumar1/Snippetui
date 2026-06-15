@@ -441,7 +441,12 @@ import { component as ultimateEnterpriseSuite } from './dashboard-layouts/ultima
 import { component as dottedConnectionGlobe } from './globe/dotted-connection-globe.js';
 import { component as wireframeHudGlobe } from './globe/wireframe-hud-globe.js';
 import { component as matrixCyberGlobe } from './globe/matrix-cyber-globe.js';
-import { component as biolumeParticleGlobe } from './globe/biolume-particle-globe.js';
+import { component as volcanicMagmaGlobe } from './globe/volcanic-magma-globe.js';
+import { component as auroraHolographicGlobe } from './globe/aurora-holographic-globe.js';
+import { component as retroSynthwaveGlobe } from './globe/retro-synthwave-globe.js';
+import { component as cosmicNebulaGlobe } from './globe/cosmic-nebula-globe.js';
+import { component as luxuryGoldContourGlobe } from './globe/luxury-gold-contour-globe.js';
+import { component as cyberSynapseGlobe } from './globe/cyber-synapse-globe.js';
 
 export const COMPONENTS_DATABASE = [
   // Text Animations
@@ -868,5 +873,10 @@ export const COMPONENTS_DATABASE = [
   dottedConnectionGlobe,
   wireframeHudGlobe,
   matrixCyberGlobe,
-  biolumeParticleGlobe,
+  volcanicMagmaGlobe,
+  auroraHolographicGlobe,
+  retroSynthwaveGlobe,
+  cosmicNebulaGlobe,
+  luxuryGoldContourGlobe,
+  cyberSynapseGlobe,
 ];

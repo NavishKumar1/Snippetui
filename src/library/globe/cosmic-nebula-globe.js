@@ -1,27 +1,27 @@
 import { WORLD_MAP_BASE64 } from './world-data.js';
 
 export const component = {
-  id: 'biolume-particle-globe',
-  name: 'Bioluminescent Particle Globe',
+  id: 'cosmic-nebula-globe',
+  name: 'Cosmic Nebula Globe',
   category: 'globe',
-  tag: 'Quantum 3D',
-  html: `<div class="globe-sandbox biolume-theme" id="biolume-globe-container">
-  <canvas class="globe-canvas" id="biolume-globe-canvas"></canvas>
+  tag: 'Stellar 3D',
+  html: `<div class="globe-sandbox nebula-theme" id="nebula-globe-container">
+  <canvas class="globe-canvas" id="nebula-globe-canvas"></canvas>
   <div class="globe-overlay-hud">
-    <div class="hud-scanner-line purple-scanner"></div>
+    <div class="hud-scanner-line gold-scanner"></div>
     <div class="hud-data-panel">
-      <span class="hud-label">QUANTUM PARTICLE COHERENCE</span>
-      <span class="hud-value" id="biolume-globe-coherence">COHERENCE: 94.8% // PARTICLES: 850</span>
+      <span class="hud-label">COSMIC DUST RESOLUTION</span>
+      <span class="hud-value" id="nebula-globe-stats">SPECTRUM: INFRARED // SECTOR MASS: 8.5x10⁻⁸</span>
     </div>
   </div>
 </div>`,
-  js: `// Bioluminescent Particle Globe Implementation
+  js: `// Cosmic Nebula Globe Implementation
 const WORLD_MAP_BASE64 = "${WORLD_MAP_BASE64}";
-const container = document.getElementById('biolume-globe-container');
+const container = document.getElementById('nebula-globe-container');
 if (container) {
-  const canvas = container.querySelector('#biolume-globe-canvas');
+  const canvas = container.querySelector('#nebula-globe-canvas');
   const ctx = canvas.getContext('2d');
-  const coherenceDisplay = container.querySelector('#biolume-globe-coherence');
+  const statsDisplay = container.querySelector('#nebula-globe-stats');
 
   let width = canvas.width = container.clientWidth;
   let height = canvas.height = container.clientHeight;
@@ -30,49 +30,38 @@ if (container) {
   const CAMERA_DISTANCE = 500;
   const SCALE = 350;
 
-  let angleX = 0.4;
-  let angleY = 0.6;
-  let targetAngleX = 0.4;
-  let targetAngleY = 0.6;
+  let angleX = -0.15;
+  let angleY = 0.4;
+  let targetAngleX = -0.15;
+  let targetAngleY = 0.4;
 
   let isDragging = false;
   let startMouseX = 0;
   let startMouseY = 0;
   let startAngleX = 0;
   let startAngleY = 0;
-  let velocityX = 0.003;
+  let velocityX = 0.0025;
   let velocityY = 0;
 
-  // Interactivity values
-  let scatterFactor = 0; // Increases on drag, decays over time
+  // Swarm physical parameters
+  let scatterFactor = 0;
   let targetScatter = 0;
 
-  // Continent coordinate polygons for scanning
-  const CONTINENTS = [
-    // North America
-    [[-168, 65], [-150, 70], [-100, 75], [-60, 75], [-50, 60], [-60, 50], [-80, 25], [-90, 15], [-100, 15], [-110, 8], [-115, 15], [-105, 20], [-120, 35], [-125, 48], [-165, 54]],
-    // South America
-    [[-80, 12], [-72, 10], [-60, 10], [-50, -5], [-35, -7], [-40, -20], [-60, -40], [-70, -55], [-75, -45], [-72, -30], [-80, -10], [-81, 5]],
-    // Greenland
-    [[-73, 70], [-60, 83], [-20, 83], [-10, 75], [-40, 60], [-50, 60]],
-    // Africa
-    [[-17, 32], [-5, 36], [10, 37], [30, 31], [32, 28], [50, 12], [46, -20], [34, -34], [20, -35], [10, -15], [8, 5], [-10, 10]],
-    // Europe & Asia
-    [[-10, 65], [10, 70], [30, 72], [60, 75], [90, 77], [120, 75], [160, 75], [170, 65], [140, 35], [120, 15], [108, 18], [98, 10], [90, 15], [80, 10], [75, 20], [60, 25], [40, 22], [30, 35], [26, 40], [10, 45], [-5, 40], [-10, 50], [-10, 60]],
-    // India & SEA
-    [[70, 22], [80, 22], [80, 8], [75, 8]],
-    [[95, 20], [105, 20], [105, 5], [95, 10]],
-    // Australia
-    [[113, -25], [130, -10], [145, -15], [153, -28], [151, -38], [140, -38], [115, -35]],
-    // Madagascar & Islands
-    [[45, -12], [50, -12], [48, -25], [43, -25]]
-  ];
+  // Starfield background
+  const stars = [];
+  for (let i = 0; i < 120; i++) {
+    stars.push({
+      x: (Math.random() - 0.5) * width * 2,
+      y: (Math.random() - 0.5) * height * 2,
+      z: Math.random() * 500 + 200,
+      size: 0.5 + Math.random() * 1.2,
+      twinkle: Math.random() * Math.PI
+    });
+  }
 
-  // Helper to load high-resolution map image and scan pixels
+  // Mapped land coordinate points
   const landPoints = [];
-  const particles = [];
-  const particleCount = 850;
-
+  
   const initLandDots = () => {
     const img = new Image();
     img.src = WORLD_MAP_BASE64;
@@ -85,8 +74,8 @@ if (container) {
 
       const imgData = oCtx.getImageData(0, 0, 360, 180).data;
 
-      // Scan at 5-degree steps for a clean particle density
-      const step = 5.0;
+      // Scan at 4.5-degree steps for dust density
+      const step = 4.5;
       for (let lat = -80; lat <= 80; lat += step) {
         const radLat = (lat * Math.PI) / 180;
         const cosLat = Math.cos(radLat);
@@ -103,28 +92,20 @@ if (container) {
             const y = sinLat;
             const z = cosLat * Math.cos(radLon);
 
-            landPoints.push({ x, y, z });
+            landPoints.push({
+              homeX: x,
+              homeY: y,
+              homeZ: z,
+              offsetX: (Math.random() - 0.5) * 0.25,
+              offsetY: (Math.random() - 0.5) * 0.25,
+              offsetZ: (Math.random() - 0.5) * 0.25,
+              noisePhase: Math.random() * Math.PI * 2,
+              noiseSpeed: 0.02 + Math.random() * 0.03,
+              size: 0.8 + Math.random() * 1.4,
+              color: Math.random() > 0.6 ? 'rgba(236, 72, 153, ' : (Math.random() > 0.4 ? 'rgba(168, 85, 247, ' : 'rgba(234, 179, 8, ') // Pink vs Purple vs Gold
+            });
           }
         }
-      }
-
-      // Instantiate swarm particles once landPoints are mapped
-      for (let i = 0; i < particleCount; i++) {
-        const home = landPoints[Math.floor(Math.random() * landPoints.length)] || { x: 0, y: 0, z: 0 };
-        
-        particles.push({
-          homeX: home.x,
-          homeY: home.y,
-          homeZ: home.z,
-          offsetX: (Math.random() - 0.5) * 0.15,
-          offsetY: (Math.random() - 0.5) * 0.15,
-          offsetZ: (Math.random() - 0.5) * 0.15,
-          orbitSpeed: 0.02 + Math.random() * 0.04,
-          orbitPhase: Math.random() * Math.PI * 2,
-          orbitRadius: 10 + Math.random() * 25,
-          size: 1 + Math.random() * 1.5,
-          color: Math.random() > 0.4 ? 'rgba(0, 242, 254, ' : 'rgba(138, 43, 226, ' // Cyan vs Purple
-        });
       }
     };
   };
@@ -139,7 +120,7 @@ if (container) {
     startAngleX = targetAngleX;
     startAngleY = targetAngleY;
     container.style.cursor = 'grabbing';
-    targetScatter = 30; // blow sparks outward slightly on drag
+    targetScatter = 30; // scatter stardust outwards
   };
 
   const onMouseMove = (e) => {
@@ -150,15 +131,15 @@ if (container) {
     targetAngleY = startAngleY + dx * 0.005;
     targetAngleX = Math.max(-Math.PI / 2 + 0.1, Math.min(Math.PI / 2 - 0.1, startAngleX - dy * 0.005));
 
-    velocityX = dx * 0.00025;
-    velocityY = -dy * 0.00025;
-    targetScatter = Math.min(80, targetScatter + Math.sqrt(dx*dx + dy*dy) * 0.1);
+    velocityX = dx * 0.0002;
+    velocityY = -dy * 0.0002;
+    targetScatter = Math.min(75, targetScatter + Math.sqrt(dx*dx + dy*dy) * 0.1);
   };
 
   const onMouseUp = () => {
     isDragging = false;
     container.style.cursor = 'grab';
-    targetScatter = 0; // return to home shapes
+    targetScatter = 0; // return to home continents
   };
 
   container.addEventListener('mousedown', onMouseDown);
@@ -185,14 +166,11 @@ if (container) {
   document.addEventListener('visibilitychange', handleVisibility);
 
   let active = true;
-  let time = 0;
   const loop = () => {
     if (!active) return;
     requestAnimationFrame(loop);
 
     if (!visible) return;
-
-    time += 0.5;
 
     // Apply rotation drift
     if (!isDragging) {
@@ -206,11 +184,10 @@ if (container) {
     angleX += (targetAngleX - angleX) * 0.12;
     angleY += (targetAngleY - angleY) * 0.12;
 
-    // Decays scatter factors smoothly
     scatterFactor += (targetScatter - scatterFactor) * 0.08;
 
-    // Premium glowing bio-spore background trace
-    ctx.fillStyle = 'rgba(4, 3, 10, 0.28)';
+    // Dark space background
+    ctx.fillStyle = '#030206';
     ctx.fillRect(0, 0, width, height);
 
     const centerX = width / 2;
@@ -221,27 +198,55 @@ if (container) {
     const cosX = Math.cos(angleX);
     const sinX = Math.sin(angleX);
 
-    const renderPoints = [];
+    // Draw space gas nebula gradient backdrop
+    const nebulaGrad = ctx.createRadialGradient(centerX, centerY, GLOBE_RADIUS * 0.15, centerX, centerY, GLOBE_RADIUS * 1.35);
+    nebulaGrad.addColorStop(0, 'rgba(88, 28, 135, 0.16)');
+    nebulaGrad.addColorStop(0.5, 'rgba(219, 39, 119, 0.07)');
+    nebulaGrad.addColorStop(0.8, 'rgba(234, 179, 8, 0.02)');
+    nebulaGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
-    particles.forEach(p => {
-      p.orbitPhase += p.orbitSpeed;
+    ctx.fillStyle = nebulaGrad;
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, GLOBE_RADIUS * 1.35, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Draw background stars
+    stars.forEach(s => {
+      s.twinkle += 0.04;
+      const opacity = 0.2 + Math.max(0, Math.sin(s.twinkle)) * 0.8;
       
-      // Trigonometric swarm noise calculation
-      const swingX = Math.sin(p.orbitPhase) * p.orbitRadius;
-      const swingY = Math.cos(p.orbitPhase) * p.orbitRadius;
-      const swingZ = Math.sin(p.orbitPhase * 1.5) * p.orbitRadius;
+      // Project static stars slightly matching the camera angle depth
+      const sx = s.x - (angleY * 20);
+      const sy = s.y - (angleX * 20);
+      const fov = SCALE / s.z;
+      const projX = sx * fov + centerX;
+      const projY = sy * fov + centerY;
 
-      // Base globe position
+      if (projX >= 0 && projX <= width && projY >= 0 && projY <= height) {
+        ctx.beginPath();
+        ctx.arc(projX, projY, s.size, 0, Math.PI * 2);
+        ctx.fillStyle = \`rgba(255, 255, 255, \${opacity})\`;
+        ctx.fill();
+      }
+    });
+
+    // Process stardust land points
+    const renderPoints = [];
+    landPoints.forEach(p => {
+      p.noisePhase += p.noiseSpeed;
+      const wave = Math.sin(p.noisePhase);
+
+      // Spherical coordinates
       const bx = p.homeX * GLOBE_RADIUS;
       const by = p.homeY * GLOBE_RADIUS;
       const bz = p.homeZ * GLOBE_RADIUS;
 
-      // Combine base + dynamic orbit oscillations + scatter vector offsets
-      const sx = bx + swingX + p.offsetX * scatterFactor * 25;
-      const sy = by + swingY + p.offsetY * scatterFactor * 25;
-      const sz = bz + swingZ + p.offsetZ * scatterFactor * 25;
+      // Add noise waves + scatter factor on click
+      const sx = bx + p.offsetX * (wave * 6 + scatterFactor * 20);
+      const sy = by + p.offsetY * (wave * 6 + scatterFactor * 20);
+      const sz = bz + p.offsetZ * (wave * 6 + scatterFactor * 20);
 
-      // Rotate coordinates in 3D
+      // 3D rotation
       const x1 = sx * cosY - sz * sinY;
       const z1 = sx * sinY + sz * cosY;
       const y2 = sy * cosX - z1 * sinX;
@@ -261,23 +266,23 @@ if (container) {
       });
     });
 
-    // Sort by depth
+    // Sort and draw stardust particles
     renderPoints.sort((a, b) => b.z - a.z);
 
     renderPoints.forEach(p => {
       const depthAlpha = Math.max(0.04, (p.z + GLOBE_RADIUS) / (2 * GLOBE_RADIUS));
-      
+      const opacity = p.isBack ? depthAlpha * 0.15 : depthAlpha * 0.85;
+
       ctx.beginPath();
-      // Particles on front are slightly larger and brighter
       ctx.arc(p.projX, p.projY, p.isBack ? p.size * 0.6 : p.size, 0, Math.PI * 2);
-      ctx.fillStyle = p.isBack ? \`\${p.color}\${depthAlpha * 0.15})\` : \`\${p.color}\${depthAlpha * 0.8})\`;
+      ctx.fillStyle = \`\${p.color}\${opacity})\`;
       ctx.fill();
     });
 
-    // Update quantum coherence HUD feedback based on particle scattering
-    if (coherenceDisplay && Math.random() < 0.05) {
-      const coherence = Math.max(20, 100 - scatterFactor * 1.6);
-      coherenceDisplay.textContent = \`COHERENCE: \${coherence.toFixed(1)}% // ACTIVE QUANTUM FLUX: ONLINE\`;
+    // Update HUD console values
+    if (statsDisplay && Math.random() < 0.05) {
+      const density = 8.0 + Math.random() * 1.5;
+      statsDisplay.textContent = \`SPECTRUM: INFRARED // SECTOR DUST DENSITY: \${density.toFixed(2)}x10⁻⁸ // SYS: LOCKED\`;
     }
   };
 
@@ -294,27 +299,33 @@ if (container) {
   });
 }
 `,
-  ts: `// Bioluminescent Particle Globe TS Definitions
+  ts: `// Cosmic Nebula Globe TS Definitions
 const WORLD_MAP_BASE64 = "${WORLD_MAP_BASE64}";
-interface SwarmParticle {
+interface Star {
+  x: number;
+  y: number;
+  z: number;
+  size: number;
+  twinkle: number;
+}
+interface NebulaPoint {
   homeX: number;
   homeY: number;
   homeZ: number;
   offsetX: number;
   offsetY: number;
   offsetZ: number;
-  orbitSpeed: number;
-  orbitPhase: number;
-  orbitRadius: number;
+  noisePhase: number;
+  noiseSpeed: number;
   size: number;
   color: string;
 }
 
-const container = document.getElementById('biolume-globe-container') as HTMLDivElement | null;
+const container = document.getElementById('nebula-globe-container') as HTMLDivElement | null;
 if (container) {
-  const canvas = container.querySelector('#biolume-globe-canvas') as HTMLCanvasElement;
+  const canvas = container.querySelector('#nebula-globe-canvas') as HTMLCanvasElement;
   const ctx = canvas.getContext('2d')!;
-  const coherenceDisplay = container.querySelector('#biolume-globe-coherence') as HTMLSpanElement;
+  const statsDisplay = container.querySelector('#nebula-globe-stats') as HTMLSpanElement;
 
   let width = canvas.width = container.clientWidth;
   let height = canvas.height = container.clientHeight;
@@ -323,38 +334,34 @@ if (container) {
   const CAMERA_DISTANCE = 500;
   const SCALE = 350;
 
-  let angleX = 0.4;
-  let angleY = 0.6;
-  let targetAngleX = 0.4;
-  let targetAngleY = 0.6;
+  let angleX = -0.15;
+  let angleY = 0.4;
+  let targetAngleX = -0.15;
+  let targetAngleY = 0.4;
 
   let isDragging = false;
   let startMouseX = 0;
   let startMouseY = 0;
   let startAngleX = 0;
   let startAngleY = 0;
-  let velocityX = 0.003;
+  let velocityX = 0.0025;
   let velocityY = 0;
 
   let scatterFactor = 0;
   let targetScatter = 0;
 
-  const CONTINENTS = [
-    [[-168, 65], [-150, 70], [-100, 75], [-60, 75], [-50, 60], [-60, 50], [-80, 25], [-90, 15], [-100, 15], [-110, 8], [-115, 15], [-105, 20], [-120, 35], [-125, 48], [-165, 54]],
-    [[-80, 12], [-72, 10], [-60, 10], [-50, -5], [-35, -7], [-40, -20], [-60, -40], [-70, -55], [-75, -45], [-72, -30], [-80, -10], [-81, 5]],
-    [[-73, 70], [-60, 83], [-20, 83], [-10, 75], [-40, 60], [-50, 60]],
-    [[-17, 32], [-5, 36], [10, 37], [30, 31], [32, 28], [50, 12], [46, -20], [34, -34], [20, -35], [10, -15], [8, 5], [-10, 10]],
-    [[-10, 65], [10, 70], [30, 72], [60, 75], [90, 77], [120, 75], [160, 75], [170, 65], [140, 35], [120, 15], [108, 18], [98, 10], [90, 15], [80, 10], [75, 20], [60, 25], [40, 22], [30, 35], [26, 40], [10, 45], [-5, 40], [-10, 50], [-10, 60]],
-    [[70, 22], [80, 22], [80, 8], [75, 8]],
-    [[95, 20], [105, 20], [105, 5], [95, 10]],
-    [[113, -25], [130, -10], [145, -15], [153, -28], [151, -38], [140, -38], [115, -35]],
-    [[45, -12], [50, -12], [48, -25], [43, -25]]
-  ];
+  const stars: Star[] = [];
+  for (let i = 0; i < 120; i++) {
+    stars.push({
+      x: (Math.random() - 0.5) * width * 2,
+      y: (Math.random() - 0.5) * height * 2,
+      z: Math.random() * 500 + 200,
+      size: 0.5 + Math.random() * 1.2,
+      twinkle: Math.random() * Math.PI
+    });
+  }
 
-  const landPoints: { x: number; y: number; z: number }[] = [];
-  const particles: SwarmParticle[] = [];
-  const particleCount = 850;
-
+  const landPoints: NebulaPoint[] = [];
   const initLandDots = () => {
     const img = new Image();
     img.src = WORLD_MAP_BASE64;
@@ -367,7 +374,7 @@ if (container) {
 
       const imgData = oCtx.getImageData(0, 0, 360, 180).data;
 
-      const step = 5.0;
+      const step = 4.5;
       for (let lat = -80; lat <= 80; lat += step) {
         const radLat = (lat * Math.PI) / 180;
         const cosLat = Math.cos(radLat);
@@ -384,27 +391,20 @@ if (container) {
             const y = sinLat;
             const z = cosLat * Math.cos(radLon);
 
-            landPoints.push({ x, y, z });
+            landPoints.push({
+              homeX: x,
+              homeY: y,
+              homeZ: z,
+              offsetX: (Math.random() - 0.5) * 0.25,
+              offsetY: (Math.random() - 0.5) * 0.25,
+              offsetZ: (Math.random() - 0.5) * 0.25,
+              noisePhase: Math.random() * Math.PI * 2,
+              noiseSpeed: 0.02 + Math.random() * 0.03,
+              size: 0.8 + Math.random() * 1.4,
+              color: Math.random() > 0.6 ? 'rgba(236, 72, 153, ' : (Math.random() > 0.4 ? 'rgba(168, 85, 247, ' : 'rgba(234, 179, 8, ')
+            });
           }
         }
-      }
-
-      for (let i = 0; i < particleCount; i++) {
-        const home = landPoints[Math.floor(Math.random() * landPoints.length)] || { x: 0, y: 0, z: 0 };
-        
-        particles.push({
-          homeX: home.x,
-          homeY: home.y,
-          homeZ: home.z,
-          offsetX: (Math.random() - 0.5) * 0.15,
-          offsetY: (Math.random() - 0.5) * 0.15,
-          offsetZ: (Math.random() - 0.5) * 0.15,
-          orbitSpeed: 0.02 + Math.random() * 0.04,
-          orbitPhase: Math.random() * Math.PI * 2,
-          orbitRadius: 10 + Math.random() * 25,
-          size: 1 + Math.random() * 1.5,
-          color: Math.random() > 0.4 ? 'rgba(0, 242, 254, ' : 'rgba(138, 43, 226, '
-        });
       }
     };
   };
@@ -429,9 +429,9 @@ if (container) {
     targetAngleY = startAngleY + dx * 0.005;
     targetAngleX = Math.max(-Math.PI / 2 + 0.1, Math.min(Math.PI / 2 - 0.1, startAngleX - dy * 0.005));
 
-    velocityX = dx * 0.00025;
-    velocityY = -dy * 0.00025;
-    targetScatter = Math.min(80, targetScatter + Math.sqrt(dx*dx + dy*dy) * 0.1);
+    velocityX = dx * 0.0002;
+    velocityY = -dy * 0.0002;
+    targetScatter = Math.min(75, targetScatter + Math.sqrt(dx*dx + dy*dy) * 0.1);
   };
 
   const onMouseUp = () => {
@@ -483,7 +483,7 @@ if (container) {
 
     scatterFactor += (targetScatter - scatterFactor) * 0.08;
 
-    ctx.fillStyle = 'rgba(4, 3, 10, 0.28)';
+    ctx.fillStyle = '#030206';
     ctx.fillRect(0, 0, width, height);
 
     const centerX = width / 2;
@@ -494,22 +494,47 @@ if (container) {
     const cosX = Math.cos(angleX);
     const sinX = Math.sin(angleX);
 
-    const renderPoints: any[] = [];
+    const nebulaGrad = ctx.createRadialGradient(centerX, centerY, GLOBE_RADIUS * 0.15, centerX, centerY, GLOBE_RADIUS * 1.35);
+    nebulaGrad.addColorStop(0, 'rgba(88, 28, 135, 0.16)');
+    nebulaGrad.addColorStop(0.5, 'rgba(219, 39, 119, 0.07)');
+    nebulaGrad.addColorStop(0.8, 'rgba(234, 179, 8, 0.02)');
+    nebulaGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
-    particles.forEach(p => {
-      p.orbitPhase += p.orbitSpeed;
+    ctx.fillStyle = nebulaGrad;
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, GLOBE_RADIUS * 1.35, 0, Math.PI * 2);
+    ctx.fill();
+
+    stars.forEach(s => {
+      s.twinkle += 0.04;
+      const opacity = 0.2 + Math.max(0, Math.sin(s.twinkle)) * 0.8;
       
-      const swingX = Math.sin(p.orbitPhase) * p.orbitRadius;
-      const swingY = Math.cos(p.orbitPhase) * p.orbitRadius;
-      const swingZ = Math.sin(p.orbitPhase * 1.5) * p.orbitRadius;
+      const sx = s.x - (angleY * 20);
+      const sy = s.y - (angleX * 20);
+      const fov = SCALE / s.z;
+      const projX = sx * fov + centerX;
+      const projY = sy * fov + centerY;
+
+      if (projX >= 0 && projX <= width && projY >= 0 && projY <= height) {
+        ctx.beginPath();
+        ctx.arc(projX, projY, s.size, 0, Math.PI * 2);
+        ctx.fillStyle = \`rgba(255, 255, 255, \${opacity})\`;
+        ctx.fill();
+      }
+    });
+
+    const renderPoints: any[] = [];
+    landPoints.forEach(p => {
+      p.noisePhase += p.noiseSpeed;
+      const wave = Math.sin(p.noisePhase);
 
       const bx = p.homeX * GLOBE_RADIUS;
       const by = p.homeY * GLOBE_RADIUS;
       const bz = p.homeZ * GLOBE_RADIUS;
 
-      const sx = bx + swingX + p.offsetX * scatterFactor * 25;
-      const sy = by + swingY + p.offsetY * scatterFactor * 25;
-      const sz = bz + swingZ + p.offsetZ * scatterFactor * 25;
+      const sx = bx + p.offsetX * (wave * 6 + scatterFactor * 20);
+      const sy = by + p.offsetY * (wave * 6 + scatterFactor * 20);
+      const sz = bz + p.offsetZ * (wave * 6 + scatterFactor * 20);
 
       const x1 = sx * cosY - sz * sinY;
       const z1 = sx * sinY + sz * cosY;
@@ -534,16 +559,17 @@ if (container) {
 
     renderPoints.forEach(p => {
       const depthAlpha = Math.max(0.04, (p.z + GLOBE_RADIUS) / (2 * GLOBE_RADIUS));
-      
+      const opacity = p.isBack ? depthAlpha * 0.15 : depthAlpha * 0.85;
+
       ctx.beginPath();
       ctx.arc(p.projX, p.projY, p.isBack ? p.size * 0.6 : p.size, 0, Math.PI * 2);
-      ctx.fillStyle = p.isBack ? \`\${p.color}\${depthAlpha * 0.15})\` : \`\${p.color}\${depthAlpha * 0.8})\`;
+      ctx.fillStyle = \`\${p.color}\${opacity})\`;
       ctx.fill();
     });
 
-    if (coherenceDisplay && Math.random() < 0.05) {
-      const coherence = Math.max(20, 100 - scatterFactor * 1.6);
-      coherenceDisplay.textContent = \`COHERENCE: \${coherence.toFixed(1)}% // ACTIVE QUANTUM FLUX: ONLINE\`;
+    if (statsDisplay && Math.random() < 0.05) {
+      const density = 8.0 + Math.random() * 1.5;
+      statsDisplay.textContent = \`SPECTRUM: INFRARED // SECTOR DUST DENSITY: \${density.toFixed(2)}x10⁻⁸ // SYS: LOCKED\`;
     }
   };
 
@@ -558,13 +584,14 @@ if (container) {
     document.removeEventListener('visibilitychange', handleVisibility);
     observer.disconnect();
   });
-}`,
-  css: `/* Bioluminescent Particle Globe styles */
-.globe-sandbox.biolume-theme {
+}
+`,
+  css: `/* Cosmic Nebula Globe styles */
+.globe-sandbox.nebula-theme {
   position: relative;
   width: 100%;
   height: 520px;
-  background: #04030a;
+  background: #030206;
   border-radius: 24px;
   overflow: hidden;
   display: flex;
@@ -597,17 +624,17 @@ if (container) {
   gap: 8px;
 }
 
-.hud-scanner-line.purple-scanner {
+.hud-scanner-line.gold-scanner {
   width: 80px;
   height: 2px;
-  background: #a855f7;
-  box-shadow: 0 0 10px #a855f7;
+  background: #eab308;
+  box-shadow: 0 0 10px #ca8a04;
   animation: scan-left-right 3s ease-in-out infinite alternate;
 }
 
 .hud-data-panel {
-  background: rgba(8, 8, 12, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(3, 2, 8, 0.75);
+  border: 1px solid rgba(234, 179, 8, 0.08);
   padding: 8px 14px;
   border-radius: 10px;
   backdrop-filter: blur(8px);
@@ -619,14 +646,14 @@ if (container) {
 
 .hud-label {
   font-size: 8px;
-  color: #6b7280;
+  color: #a16207;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
 
 .hud-value {
   font-size: 10.5px;
-  color: #a855f7;
+  color: #eab308;
   font-weight: 500;
 }
 `
