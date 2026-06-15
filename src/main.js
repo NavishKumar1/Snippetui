@@ -14,6 +14,7 @@ import { renderEditor } from './editor.js';
 import { renderEmbedView } from './editor/embed-view.js';
 import Lenis from 'lenis';
 import { t, getCurrentLanguage, setLanguage } from './i18n.js';
+import { COMPONENTS_DATABASE } from './library/index.js';
 
 // Elements Cache
 const appContainer = document.getElementById('app');
@@ -59,6 +60,58 @@ function closeMobileMenu() {
   });
 }
 
+// Helper to dynamically update HTML metadata & JSON-LD structured schemas for search indexation
+function updateMeta(title, description, component = null) {
+  // Update Document Title
+  document.title = title;
+  
+  // Update Meta Descriptions
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', description);
+  
+  const ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc) ogDesc.setAttribute('content', description);
+  
+  const twDesc = document.querySelector('meta[property="twitter:description"]');
+  if (twDesc) twDesc.setAttribute('content', description);
+  
+  // Update Meta Titles
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) ogTitle.setAttribute('content', title);
+  
+  const twTitle = document.querySelector('meta[property="twitter:title"]');
+  if (twTitle) twTitle.setAttribute('content', title);
+  
+  // Update Dynamic JSON-LD Structured Schema
+  let dynamicSchema = document.getElementById('dynamic-ld-schema');
+  if (dynamicSchema) {
+    dynamicSchema.remove();
+  }
+  
+  if (component) {
+    const schemaObj = {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": component.name,
+      "description": `Premium UI Component: ${component.name}. Category: ${component.category}. Framework-agnostic copy-paste code snippet.`,
+      "programmingLanguage": ["HTML", "CSS", "JavaScript"],
+      "codeSampleType": "UI Component Code Snippet",
+      "runtimePlatform": ["Browser", "React", "Vue", "Svelte"],
+      "targetProduct": {
+        "@type": "SoftwareApplication",
+        "name": "SnippetUI",
+        "url": "https://navishkumar1.github.io/Snippetui/"
+      }
+    };
+    
+    const script = document.createElement('script');
+    script.id = 'dynamic-ld-schema';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(schemaObj);
+    document.head.appendChild(script);
+  }
+}
+
 // 1. Core Routing Manager
 function navigate(target) {
   // Clear any existing active mobile menu states
@@ -89,6 +142,9 @@ function navigate(target) {
   // Render view & Navbar visibility coordination
   let page;
   let title = 'SnippetUI | ' + t('lib_subtitle');
+  let description = 'Access SnippetUI, the ultimate premium UI components library. Copy-paste high-performance HTML & CSS snippets for monetization cards, checkout forms, animated buttons, text animations, interactive 3D globes, responsive dashboard layouts, design containers, navigation sidebars, capsule docks, background animations, and glitch 404 error pages.';
+  let activeComponent = null;
+
   if (target.startsWith('editor')) {
     navbar.style.display = 'none';
     appContainer.classList.remove('with-nav');
@@ -106,7 +162,16 @@ function navigate(target) {
     const compId = params.get('component') || '';
     page = renderEditor(navigate, compId);
     window.location.hash = target;
-    title = 'Editor | SnippetUI';
+    
+    const comp = COMPONENTS_DATABASE.find(c => c.id === compId);
+    if (comp) {
+      activeComponent = comp;
+      title = `${comp.name} HTML & CSS Code Snippet | SnippetUI`;
+      description = `Copy-paste the clean code sample and CSS variables for the premium ${comp.name} component. Highly responsive, zero dependencies frontend snippet.`;
+    } else {
+      title = 'Code Editor | SnippetUI';
+      description = 'Tweak variables and preview styling rules dynamically in SnippetUI Sandbox.';
+    }
   } else if (target.startsWith('embed')) {
     navbar.style.display = 'none';
     appContainer.classList.remove('with-nav');
@@ -126,13 +191,13 @@ function navigate(target) {
     page = renderEmbedView(compId, code);
     window.location.hash = target;
     title = 'Embed Preview | SnippetUI';
+    description = 'Responsive fullscreen embed preview of SnippetUI components.';
   } else if (target.startsWith('library')) {
     navbar.style.display = 'none';
     appContainer.classList.remove('with-nav');
     appContainer.classList.add('no-nav');
     document.body.classList.add('library-page-active');
 
-    // Destroy global Lenis scroll tracking to avoid viewport conflicts
     if (globalLenis) {
       globalLenis.destroy();
       globalLenis = null;
@@ -142,7 +207,10 @@ function navigate(target) {
     const category = parts[1]?.split('=')[1] || 'all';
     page = renderLibrary(navigate, category);
     window.location.hash = target;
-    title = t('lib_title') + ' | SnippetUI';
+    
+    const catName = category === 'all' ? 'All' : category.charAt(0).toUpperCase() + category.slice(1).replace('-', ' ');
+    title = `${catName} UI Components Library | SnippetUI`;
+    description = `Browse and copy-paste premium ${catName} components. View source code styles, config variables, and animations built using vanilla CSS modules.`;
   } else if (target === 'extension') {
     navbar.style.display = 'none';
     appContainer.classList.remove('with-nav');
@@ -163,6 +231,7 @@ function navigate(target) {
     page = renderExtensionShowcase(navigate);
     window.location.hash = 'extension';
     title = t('nav_extension') + ' | SnippetUI';
+    description = 'Download and integrate the official SnippetUI VS Code Extension to insert interactive cards, buttons, sidebars, and globes directly inside your projects.';
   } else if (target === 'privacy') {
     navbar.style.display = 'block';
     appContainer.classList.remove('no-nav');
@@ -183,6 +252,7 @@ function navigate(target) {
     page = renderPrivacy(navigate);
     window.location.hash = 'privacy';
     title = t('privacy_title') + ' | SnippetUI';
+    description = 'SnippetUI Privacy Policy - Learn about our zero tracking, zero registration, 100% local database storage privacy commitments.';
   } else if (target === 'terms') {
     navbar.style.display = 'block';
     appContainer.classList.remove('no-nav');
@@ -203,6 +273,7 @@ function navigate(target) {
     page = renderTerms(navigate);
     window.location.hash = 'terms';
     title = t('terms_title') + ' | SnippetUI';
+    description = 'SnippetUI Terms of Service - Review open-source MIT license declarations and local workspace customizer terms.';
   } else if (target === '404') {
     navbar.style.display = 'block';
     appContainer.classList.remove('no-nav');
@@ -223,6 +294,7 @@ function navigate(target) {
     page = render404(navigate);
     window.location.hash = '404';
     title = t('err_title') + ' | SnippetUI';
+    description = '404 Resource Not Found - The requested coordinates or premium components have drifted into deep space.';
   } else if (target === 'cli-guide') {
     navbar.style.display = 'block';
     appContainer.classList.remove('no-nav');
@@ -241,6 +313,7 @@ function navigate(target) {
     page = renderCliGuide(navigate);
     window.location.hash = 'cli-guide';
     title = t('cli_title') + ' | SnippetUI';
+    description = 'Learn how to install components from your terminal. Initialize config mappings, inject styles, and sync variables using SnippetUI CLI.';
   } else {
     navbar.style.display = 'block';
     appContainer.classList.remove('no-nav');
@@ -263,7 +336,7 @@ function navigate(target) {
     title = 'SnippetUI | ' + t('lib_subtitle');
   }
   currentPage = page;
-  document.title = title;
+  updateMeta(title, description, activeComponent);
   document.documentElement.lang = getCurrentLanguage();
 
   // Smooth fade transition between pages
