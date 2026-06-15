@@ -100,7 +100,7 @@ function updateMeta(title, description, component = null) {
       "targetProduct": {
         "@type": "SoftwareApplication",
         "name": "SnippetUI",
-        "url": "https://navishkumar1.github.io/Snippetui/"
+        "url": "https://snippetui.vercel.app/"
       }
     };
     

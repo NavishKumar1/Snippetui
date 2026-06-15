@@ -25,6 +25,7 @@ function getFiles(dir) {
   return results;
 }
 
+const BASE_URL = 'https://snippetui.vercel.app';
 const componentUrls = [];
 const categories = new Set();
 
@@ -39,7 +40,7 @@ files.forEach(filePath => {
       const id = idMatch[1];
       const category = catMatch[1];
       categories.add(category);
-      componentUrls.push(`https://navishkumar1.github.io/Snippetui/#editor?component=${id}`);
+      componentUrls.push(`${BASE_URL}/#editor?component=${id}`);
     }
   }
 });
@@ -49,49 +50,49 @@ const today = new Date().toISOString().split('T')[0];
 let xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://navishkumar1.github.io/Snippetui/</loc>
+    <loc>${BASE_URL}/</loc>
     <lastmod>${today}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://navishkumar1.github.io/Snippetui/#landing</loc>
+    <loc>${BASE_URL}/#landing</loc>
     <lastmod>${today}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://navishkumar1.github.io/Snippetui/#library</loc>
+    <loc>${BASE_URL}/#library</loc>
     <lastmod>${today}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://navishkumar1.github.io/Snippetui/#extension</loc>
+    <loc>${BASE_URL}/#extension</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://navishkumar1.github.io/Snippetui/#cli-guide</loc>
+    <loc>${BASE_URL}/#cli-guide</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://navishkumar1.github.io/Snippetui/#privacy</loc>
+    <loc>${BASE_URL}/#privacy</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://navishkumar1.github.io/Snippetui/#terms</loc>
+    <loc>${BASE_URL}/#terms</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://navishkumar1.github.io/Snippetui/#404</loc>
+    <loc>${BASE_URL}/#404</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
@@ -101,7 +102,7 @@ let xml = `<?xml version="1.0" encoding="UTF-8"?>
 // Add Category links dynamically
 Array.from(categories).sort().forEach(category => {
   xml += `  <url>
-    <loc>https://navishkumar1.github.io/Snippetui/#library?category=${category}</loc>
+    <loc>${BASE_URL}/#library?category=${category}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>

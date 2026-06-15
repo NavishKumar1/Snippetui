@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://navishkumar1.github.io/Snippetui/sitemap.xml
+Sitemap: https://snippetui.vercel.app/sitemap.xml
