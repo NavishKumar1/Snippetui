@@ -2943,6 +2943,36 @@ a {
   color: var(--accent-cyan);
 }
 
+/* Footer Categories Grid styling */
+.footer-components-group {
+  min-width: 280px;
+}
+
+.footer-components-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 32px;
+}
+
+.footer-components-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-cat-link {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  white-space: nowrap;
+}
+
+.footer-cat-link:hover {
+  color: var(--accent-cyan) !important;
+  text-shadow: 0 0 8px rgba(0, 242, 254, 0.45);
+}
+
 
 /* ==========================================================================
    2. Beautiful Component Library page styling (Split Scroll & Fluid Full-screen)
