@@ -23,14 +23,16 @@ export const component = {
 </div>`,
   js: `// Bioluminescent Neural Pathway Progress Canvas Animation Logic
 const canvas = document.querySelector('.neural-canvas');
-if (canvas) {
+const slider = document.querySelector('.neural-slider');
+const valLabel = document.querySelector('.neural-val');
+
+if (canvas && slider && valLabel) {
   const ctx = canvas.getContext('2d');
-  const slider = document.querySelector('.neural-slider');
-  const valLabel = document.querySelector('.neural-val');
   
   let animId = null;
   let currentVal = 0;
-  let targetVal = parseInt(slider.value, 10);
+  let targetVal = parseInt(slider.value || 0, 10);
+  if (isNaN(targetVal)) targetVal = 0;
   let pulsePoints = [];
   
   canvas.width = 280;
@@ -83,6 +85,8 @@ if (canvas) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     
     // Smooth value interpolation
+    if (isNaN(currentVal)) currentVal = 0;
+    if (isNaN(targetVal)) targetVal = 0;
     currentVal += (targetVal - currentVal) * 0.12;
     valLabel.textContent = \`\${Math.round(currentVal)}%\`;
     
@@ -170,22 +174,24 @@ if (canvas) {
   };
   
   slider.addEventListener('input', () => {
-    targetVal = parseInt(slider.value, 10);
+    const val = parseInt(slider.value, 10);
+    targetVal = isNaN(val) ? 0 : val;
   });
   
   animate();
 }`,
   ts: `// TypeScript Implementation
 const canvas = document.querySelector('.neural-canvas') as HTMLCanvasElement | null;
-if (canvas && canvas.getContext) {
+const slider = document.querySelector('.neural-slider') as HTMLInputElement | null;
+const valLabel = document.querySelector('.neural-val') as HTMLSpanElement | null;
+
+if (canvas && slider && valLabel) {
   const ctx = canvas.getContext('2d');
-  const slider = document.querySelector('.neural-slider') as HTMLInputElement;
-  const valLabel = document.querySelector('.neural-val') as HTMLSpanElement;
-  
   if (ctx) {
     let animId: number;
     let currentVal = 0;
-    let targetVal = parseInt(slider.value, 10);
+    let targetVal = parseInt(slider.value || '0', 10);
+    if (isNaN(targetVal)) targetVal = 0;
     let pulsePoints: NeuroPulse[] = [];
     
     canvas.width = 280;
@@ -240,6 +246,8 @@ if (canvas && canvas.getContext) {
       const w = canvas.width;
       const h = canvas.height;
       
+      if (isNaN(currentVal)) currentVal = 0;
+      if (isNaN(targetVal)) targetVal = 0;
       currentVal += (targetVal - currentVal) * 0.12;
       valLabel.textContent = \`\${Math.round(currentVal)}%\`;
       
@@ -320,7 +328,8 @@ if (canvas && canvas.getContext) {
     };
     
     slider.addEventListener('input', () => {
-      targetVal = parseInt(slider.value, 10);
+      const val = parseInt(slider.value, 10);
+      targetVal = isNaN(val) ? 0 : val;
     });
     
     animate();
