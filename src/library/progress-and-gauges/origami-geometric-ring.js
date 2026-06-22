@@ -23,14 +23,16 @@ export const component = {
 </div>`,
   js: `// Origami Geometric Ring Canvas Logic
 const canvas = document.querySelector('.origami-geometric-canvas');
-if (canvas) {
+const slider = document.querySelector('.origami-geometric-slider');
+const percentText = document.querySelector('.origami-percent');
+
+if (canvas && slider && percentText) {
   const ctx = canvas.getContext('2d');
-  const slider = document.querySelector('.origami-geometric-slider');
-  const percentText = document.querySelector('.origami-percent');
   
   let animId = null;
   let currentVal = 0;
-  let targetVal = parseInt(slider.value, 10);
+  let targetVal = parseInt(slider.value || 0, 10);
+  if (isNaN(targetVal)) targetVal = 0;
   
   canvas.width = 180;
   canvas.height = 180;
@@ -50,6 +52,8 @@ if (canvas) {
     const cx = canvas.width / 2;
     const cy = canvas.height / 2;
     
+    if (isNaN(currentVal)) currentVal = 0;
+    if (isNaN(targetVal)) targetVal = 0;
     currentVal += (targetVal - currentVal) * 0.12;
     percentText.textContent = \`\${Math.round(currentVal)}%\`;
     
@@ -140,22 +144,25 @@ if (canvas) {
   };
   
   slider.addEventListener('input', () => {
-    targetVal = parseInt(slider.value, 10);
+    const val = parseInt(slider.value, 10);
+    targetVal = isNaN(val) ? 0 : val;
   });
-  
   animate();
-}`,
+}
+`,
   ts: `// TypeScript Implementation
 const canvas = document.querySelector('.origami-geometric-canvas') as HTMLCanvasElement | null;
-if (canvas && canvas.getContext) {
+const slider = document.querySelector('.origami-geometric-slider') as HTMLInputElement | null;
+const percentText = document.querySelector('.origami-percent') as HTMLSpanElement | null;
+
+if (canvas && slider && percentText && canvas.getContext) {
   const ctx = canvas.getContext('2d');
-  const slider = document.querySelector('.origami-geometric-slider') as HTMLInputElement;
-  const percentText = document.querySelector('.origami-percent') as HTMLSpanElement;
   
   if (ctx) {
     let animId: number;
     let currentVal = 0;
-    let targetVal = parseInt(slider.value, 10);
+    let targetVal = parseInt(slider.value || '0', 10);
+    if (isNaN(targetVal)) targetVal = 0;
     
     canvas.width = 180;
     canvas.height = 180;
@@ -174,6 +181,8 @@ if (canvas && canvas.getContext) {
       const cx = canvas.width / 2;
       const cy = canvas.height / 2;
       
+      if (isNaN(currentVal)) currentVal = 0;
+      if (isNaN(targetVal)) targetVal = 0;
       currentVal += (targetVal - currentVal) * 0.12;
       percentText.textContent = \`\${Math.round(currentVal)}%\`;
       
@@ -253,12 +262,14 @@ if (canvas && canvas.getContext) {
     };
     
     slider.addEventListener('input', () => {
-      targetVal = parseInt(slider.value, 10);
+      const val = parseInt(slider.value, 10);
+      targetVal = isNaN(val) ? 0 : val;
     });
     
     animate();
   }
-}`,
+}
+`,
   css: `/* Origami Geometric Ring Styles */
 .origami-geometric-sandbox {
   position: relative;
