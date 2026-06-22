@@ -380,6 +380,16 @@
     align-items: center !important;
   }
 
+  .footer-components-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    justify-items: center !important;
+  }
+
+  .footer-components-col {
+    align-items: center !important;
+  }
+
   .footer-signature-text {
     font-size: 17vw !important;
   }

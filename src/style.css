@@ -4557,6 +4557,14 @@ a {
     flex-direction: column;
     gap: 30px;
   }
+  .footer-components-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    justify-items: center;
+  }
+  .footer-components-col {
+    align-items: center;
+  }
   .code-drawer {
     max-width: 100%;
   }
