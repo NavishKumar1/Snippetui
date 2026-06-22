@@ -466,7 +466,7 @@ if (container) {
   margin-bottom: 18px;
 }
 
-.origami-title {
+.origami-sandbox .origami-title {
   font-size: 110px;
   font-weight: 900;
   line-height: 0.95;
