@@ -1479,6 +1479,15 @@ export function renderLanding(onNavigate) {
         onNavigate('404');
       });
       
+      // Route footer category links to library view with category filter
+      appContainer.querySelectorAll('.footer-cat-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const category = link.getAttribute('data-category');
+          onNavigate(`library?category=${category}`);
+        });
+      });
+      
       // Route extension showcase page buttons
       appContainer.querySelectorAll('.btn-hero-extension, .btn-extension').forEach(btn => {
         btn.addEventListener('click', (e) => {
