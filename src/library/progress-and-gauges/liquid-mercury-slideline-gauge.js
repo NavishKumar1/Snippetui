@@ -23,14 +23,16 @@ export const component = {
 </div>`,
   js: `// Liquid Mercury Slideline Gauge Canvas Animation Logic
 const canvas = document.querySelector('.mercury-canvas');
-if (canvas) {
+const slider = document.querySelector('.mercury-slider');
+const valLabel = document.querySelector('.mercury-val');
+
+if (canvas && slider && valLabel) {
   const ctx = canvas.getContext('2d');
-  const slider = document.querySelector('.mercury-slider');
-  const valLabel = document.querySelector('.mercury-val');
   
   let animId = null;
   let currentVal = 0;
-  let targetVal = parseInt(slider.value, 10);
+  let targetVal = parseInt(slider.value || 0, 10);
+  if (isNaN(targetVal)) targetVal = 0;
   let wobbleTime = 0;
   
   canvas.width = 280;
@@ -48,6 +50,8 @@ if (canvas) {
     const h = canvas.height;
     
     // Smooth value LERP
+    if (isNaN(currentVal)) currentVal = 0;
+    if (isNaN(targetVal)) targetVal = 0;
     currentVal += (targetVal - currentVal) * 0.12;
     valLabel.textContent = \`\${Math.round(currentVal)}%\`;
     
@@ -114,22 +118,24 @@ if (canvas) {
   };
   
   slider.addEventListener('input', () => {
-    targetVal = parseInt(slider.value, 10);
+    const val = parseInt(slider.value, 10);
+    targetVal = isNaN(val) ? 0 : val;
   });
   
   animate();
 }`,
   ts: `// TypeScript Implementation
 const canvas = document.querySelector('.mercury-canvas') as HTMLCanvasElement | null;
-if (canvas && canvas.getContext) {
+const slider = document.querySelector('.mercury-slider') as HTMLInputElement | null;
+const valLabel = document.querySelector('.mercury-val') as HTMLSpanElement | null;
+
+if (canvas && slider && valLabel) {
   const ctx = canvas.getContext('2d');
-  const slider = document.querySelector('.mercury-slider') as HTMLInputElement;
-  const valLabel = document.querySelector('.mercury-val') as HTMLSpanElement;
-  
   if (ctx) {
     let animId: number;
     let currentVal = 0;
-    let targetVal = parseInt(slider.value, 10);
+    let targetVal = parseInt(slider.value || '0', 10);
+    if (isNaN(targetVal)) targetVal = 0;
     let wobbleTime = 0;
     
     canvas.width = 280;
@@ -145,6 +151,8 @@ if (canvas && canvas.getContext) {
       const w = canvas.width;
       const h = canvas.height;
       
+      if (isNaN(currentVal)) currentVal = 0;
+      if (isNaN(targetVal)) targetVal = 0;
       currentVal += (targetVal - currentVal) * 0.12;
       valLabel.textContent = \`\${Math.round(currentVal)}%\`;
       wobbleTime += 0.08;
@@ -216,7 +224,8 @@ if (canvas && canvas.getContext) {
     };
     
     slider.addEventListener('input', () => {
-      targetVal = parseInt(slider.value, 10);
+      const val = parseInt(slider.value, 10);
+      targetVal = isNaN(val) ? 0 : val;
     });
     
     animate();
