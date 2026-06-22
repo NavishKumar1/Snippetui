@@ -22,16 +22,17 @@ export const component = {
   </div>
 </div>`,
   js: `// Matrix Rain Progress Canvas Animation Logic
-const container = document.querySelector('.matrix-progress-sandbox');
-if (container) {
-  const canvas = container.querySelector('.matrix-canvas');
+const canvas = document.querySelector('.matrix-canvas');
+const slider = document.querySelector('.matrix-slider');
+const valLabel = document.querySelector('.matrix-val');
+
+if (canvas && slider && valLabel) {
   const ctx = canvas.getContext('2d');
-  const slider = container.querySelector('.matrix-slider');
-  const valLabel = container.querySelector('.matrix-val');
   
   let animId = null;
   let currentVal = 0;
-  let targetVal = parseInt(slider.value, 10);
+  let targetVal = parseInt(slider.value || 0, 10);
+  if (isNaN(targetVal)) targetVal = 0;
   let streams = [];
   
   canvas.width = 280;
@@ -110,6 +111,8 @@ if (container) {
     const h = canvas.height;
     
     // Smooth value interpolation
+    if (isNaN(currentVal)) currentVal = 0;
+    if (isNaN(targetVal)) targetVal = 0;
     currentVal += (targetVal - currentVal) * 0.12;
     valLabel.textContent = \`\${Math.round(currentVal)}%\`;
     
@@ -158,23 +161,24 @@ if (container) {
   };
   
   slider.addEventListener('input', () => {
-    targetVal = parseInt(slider.value, 10);
+    const val = parseInt(slider.value, 10);
+    targetVal = isNaN(val) ? 0 : val;
   });
   
   animate();
 }`,
   ts: `// TypeScript Implementation
-const container = document.querySelector('.matrix-progress-sandbox') as HTMLDivElement | null;
-if (container) {
-  const canvas = container.querySelector('.matrix-canvas') as HTMLCanvasElement;
+const canvas = document.querySelector('.matrix-canvas') as HTMLCanvasElement | null;
+const slider = document.querySelector('.matrix-slider') as HTMLInputElement | null;
+const valLabel = document.querySelector('.matrix-val') as HTMLSpanElement | null;
+
+if (canvas && slider && valLabel) {
   const ctx = canvas.getContext('2d');
-  const slider = container.querySelector('.matrix-slider') as HTMLInputElement;
-  const valLabel = container.querySelector('.matrix-val') as HTMLSpanElement;
-  
   if (ctx) {
     let animId: number;
     let currentVal = 0;
-    let targetVal = parseInt(slider.value, 10);
+    let targetVal = parseInt(slider.value || '0', 10);
+    if (isNaN(targetVal)) targetVal = 0;
     let streams: MatrixStream[] = [];
     
     canvas.width = 280;
@@ -249,6 +253,8 @@ if (container) {
       const w = canvas.width;
       const h = canvas.height;
       
+      if (isNaN(currentVal)) currentVal = 0;
+      if (isNaN(targetVal)) targetVal = 0;
       currentVal += (targetVal - currentVal) * 0.12;
       valLabel.textContent = \`\${Math.round(currentVal)}%\`;
       
@@ -301,7 +307,8 @@ if (container) {
     };
     
     slider.addEventListener('input', () => {
-      targetVal = parseInt(slider.value, 10);
+      const val = parseInt(slider.value, 10);
+      targetVal = isNaN(val) ? 0 : val;
     });
     
     animate();
