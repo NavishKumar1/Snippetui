@@ -382,7 +382,7 @@ if (container) {
   margin-bottom: 16px;
 }
 
-.crt-title {
+.crt-sandbox .crt-title {
   font-size: 90px;
   font-weight: 900;
   line-height: 0.95;
