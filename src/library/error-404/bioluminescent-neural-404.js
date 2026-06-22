@@ -532,7 +532,7 @@ if (container) {
   margin-bottom: 16px;
 }
 
-.neural-title {
+.neural-sandbox .neural-title {
   font-size: 110px;
   font-weight: 950;
   line-height: 0.9;
