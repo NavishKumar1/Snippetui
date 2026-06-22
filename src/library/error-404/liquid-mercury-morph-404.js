@@ -446,7 +446,7 @@ if (container) {
   margin-bottom: 16px;
 }
 
-.mercury-title {
+.mercury-sandbox .mercury-title {
   font-size: 100px;
   font-weight: 900;
   line-height: 0.9;
