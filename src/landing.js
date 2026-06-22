@@ -1390,6 +1390,35 @@ export function renderLanding(onNavigate) {
               <a href="#" style="opacity: 0.5; pointer-events: none;">${t('footer_templates')}</a>
             </div>
             
+            <div class="footer-link-group footer-components-group">
+              <h4>${t('footer_library')}</h4>
+              <div class="footer-components-grid">
+                <div class="footer-components-col">
+                  <a href="#library?category=text-animation" class="footer-cat-link" data-category="text-animation">${t('cat_text')}</a>
+                  <a href="#library?category=buttons" class="footer-cat-link" data-category="buttons">${t('cat_buttons')}</a>
+                  <a href="#library?category=cards" class="footer-cat-link" data-category="cards">${t('cat_cards')}</a>
+                  <a href="#library?category=inputs" class="footer-cat-link" data-category="inputs">${t('cat_inputs')}</a>
+                  <a href="#library?category=sliders-and-ranges" class="footer-cat-link" data-category="sliders-and-ranges">${t('cat_sliders')}</a>
+                  <a href="#library?category=dropdowns-and-menus" class="footer-cat-link" data-category="dropdowns-and-menus">${t('cat_menus')}</a>
+                  <a href="#library?category=page-transitions" class="footer-cat-link" data-category="page-transitions">${t('cat_transitions')}</a>
+                  <a href="#library?category=tabs-and-navs" class="footer-cat-link" data-category="tabs-and-navs">${t('cat_tabs')}</a>
+                  <a href="#library?category=progress-and-gauges" class="footer-cat-link" data-category="progress-and-gauges">${t('cat_progress')}</a>
+                  <a href="#library?category=loaders" class="footer-cat-link" data-category="loaders">${t('cat_loaders')}</a>
+                </div>
+                <div class="footer-components-col">
+                  <a href="#library?category=background-animations" class="footer-cat-link" data-category="background-animations">${t('cat_backgrounds')}</a>
+                  <a href="#library?category=dock-navigations" class="footer-cat-link" data-category="dock-navigations">${t('cat_docks')}</a>
+                  <a href="#library?category=sidebar-navigations" class="footer-cat-link" data-category="sidebar-navigations">${t('cat_sidebars')}</a>
+                  <a href="#library?category=containers" class="footer-cat-link" data-category="containers">${t('cat_containers')}</a>
+                  <a href="#library?category=dashboard-widgets" class="footer-cat-link" data-category="dashboard-widgets">${t('cat_widgets')}</a>
+                  <a href="#library?category=monetization" class="footer-cat-link" data-category="monetization">${t('cat_monetization')}</a>
+                  <a href="#library?category=dashboard-layouts" class="footer-cat-link" data-category="dashboard-layouts">${t('cat_layouts')}</a>
+                  <a href="#library?category=error-404" class="footer-cat-link" data-category="error-404">${t('cat_error404')}</a>
+                  <a href="#library?category=globe" class="footer-cat-link" data-category="globe">${t('cat_globe')}</a>
+                </div>
+              </div>
+            </div>
+            
             <div class="footer-link-group">
               <h4>${t('footer_resources')}</h4>
               <a href="https://github.com/NavishKumar1/Snippetui" target="_blank">GitHub</a>
