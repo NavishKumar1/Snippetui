@@ -22,16 +22,17 @@ export const component = {
   </div>
 </div>`,
   js: `// Origami Fold Progress Canvas Logic
-const container = document.querySelector('.origami-progress-sandbox');
-if (container) {
-  const canvas = container.querySelector('.origami-canvas');
+const canvas = document.querySelector('.origami-canvas');
+const slider = document.querySelector('.origami-slider');
+const valLabel = document.querySelector('.origami-val');
+
+if (canvas && slider && valLabel) {
   const ctx = canvas.getContext('2d');
-  const slider = container.querySelector('.origami-slider');
-  const valLabel = container.querySelector('.origami-val');
   
   let animId = null;
   let currentVal = 0;
-  let targetVal = parseInt(slider.value, 10);
+  let targetVal = parseInt(slider.value || 0, 10);
+  if (isNaN(targetVal)) targetVal = 0;
   
   canvas.width = 280;
   canvas.height = 100;
@@ -48,6 +49,8 @@ if (container) {
     const h = canvas.height;
     
     // Smooth value interpolation
+    if (isNaN(currentVal)) currentVal = 0;
+    if (isNaN(targetVal)) targetVal = 0;
     currentVal += (targetVal - currentVal) * 0.12;
     valLabel.textContent = \`\${Math.round(currentVal)}%\`;
     
@@ -156,23 +159,24 @@ if (container) {
   };
   
   slider.addEventListener('input', () => {
-    targetVal = parseInt(slider.value, 10);
+    const val = parseInt(slider.value, 10);
+    targetVal = isNaN(val) ? 0 : val;
   });
   
   animate();
 }`,
   ts: `// TypeScript Implementation
-const container = document.querySelector('.origami-progress-sandbox') as HTMLDivElement | null;
-if (container) {
-  const canvas = container.querySelector('.origami-canvas') as HTMLCanvasElement;
+const canvas = document.querySelector('.origami-canvas') as HTMLCanvasElement | null;
+const slider = document.querySelector('.origami-slider') as HTMLInputElement | null;
+const valLabel = document.querySelector('.origami-val') as HTMLSpanElement | null;
+
+if (canvas && slider && valLabel) {
   const ctx = canvas.getContext('2d');
-  const slider = container.querySelector('.origami-slider') as HTMLInputElement;
-  const valLabel = container.querySelector('.origami-val') as HTMLSpanElement;
-  
   if (ctx) {
     let animId: number;
     let currentVal = 0;
-    let targetVal = parseInt(slider.value, 10);
+    let targetVal = parseInt(slider.value || '0', 10);
+    if (isNaN(targetVal)) targetVal = 0;
     
     canvas.width = 280;
     canvas.height = 100;
@@ -187,6 +191,8 @@ if (container) {
       const w = canvas.width;
       const h = canvas.height;
       
+      if (isNaN(currentVal)) currentVal = 0;
+      if (isNaN(targetVal)) targetVal = 0;
       currentVal += (targetVal - currentVal) * 0.12;
       valLabel.textContent = \`\${Math.round(currentVal)}%\`;
       
@@ -285,7 +291,8 @@ if (container) {
     };
     
     slider.addEventListener('input', () => {
-      targetVal = parseInt(slider.value, 10);
+      const val = parseInt(slider.value, 10);
+      targetVal = isNaN(val) ? 0 : val;
     });
     
     animate();
