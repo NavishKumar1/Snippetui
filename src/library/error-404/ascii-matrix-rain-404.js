@@ -354,7 +354,7 @@ if (container) {
   margin-bottom: 16px;
 }
 
-.matrix-title {
+.matrix-sandbox .matrix-title {
   font-size: 110px;
   font-weight: 900;
   line-height: 0.95;
